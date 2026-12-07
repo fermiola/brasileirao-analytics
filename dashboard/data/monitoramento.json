@@ -1,15 +1,105 @@
 {
   "versao": 1,
-  "gerado_em_utc": "2026-11-13T15:36:04.805904+00:00",
+  "gerado_em_utc": "2026-12-07T16:38:10.554260+00:00",
   "fonte": "brasileirao-data-platform.ds_control",
   "execucoes": {
     "ultima_execucao": {
-      "data_execucao": "2026-11-13T15:14:53.515712+00:00",
+      "data_execucao": "2026-12-07T16:19:01.450066+00:00",
       "etapa": "pipeline",
       "status": "sucesso",
       "possui_erro": false
     },
     "execucoes_recentes": [
+      {
+        "data_execucao": "2026-12-07T16:19:01.450066+00:00",
+        "etapa": "pipeline",
+        "status": "sucesso",
+        "possui_erro": false
+      },
+      {
+        "data_execucao": "2026-12-07T16:18:59.506202+00:00",
+        "etapa": "data_quality",
+        "status": "sucesso",
+        "possui_erro": false
+      },
+      {
+        "data_execucao": "2026-12-07T16:18:08.028792+00:00",
+        "etapa": "gold",
+        "status": "sucesso",
+        "possui_erro": false
+      },
+      {
+        "data_execucao": "2026-12-07T16:17:20.060309+00:00",
+        "etapa": "silver",
+        "status": "sucesso",
+        "possui_erro": false
+      },
+      {
+        "data_execucao": "2026-12-07T16:15:35.951468+00:00",
+        "etapa": "bronze",
+        "status": "sucesso",
+        "possui_erro": false
+      },
+      {
+        "data_execucao": "2026-11-19T17:15:25.196074+00:00",
+        "etapa": "pipeline",
+        "status": "sucesso",
+        "possui_erro": false
+      },
+      {
+        "data_execucao": "2026-11-19T17:15:22.792972+00:00",
+        "etapa": "data_quality",
+        "status": "sucesso",
+        "possui_erro": false
+      },
+      {
+        "data_execucao": "2026-11-19T17:14:25.583247+00:00",
+        "etapa": "gold",
+        "status": "sucesso",
+        "possui_erro": false
+      },
+      {
+        "data_execucao": "2026-11-19T17:13:20.493048+00:00",
+        "etapa": "silver",
+        "status": "sucesso",
+        "possui_erro": false
+      },
+      {
+        "data_execucao": "2026-11-19T17:12:15.234743+00:00",
+        "etapa": "bronze",
+        "status": "sucesso",
+        "possui_erro": false
+      },
+      {
+        "data_execucao": "2026-11-16T14:41:01.258288+00:00",
+        "etapa": "pipeline",
+        "status": "sucesso",
+        "possui_erro": false
+      },
+      {
+        "data_execucao": "2026-11-16T14:40:59.084929+00:00",
+        "etapa": "data_quality",
+        "status": "sucesso",
+        "possui_erro": false
+      },
+      {
+        "data_execucao": "2026-11-16T14:39:55.020163+00:00",
+        "etapa": "gold",
+        "status": "sucesso",
+        "possui_erro": false
+      },
+      {
+        "data_execucao": "2026-11-16T14:38:48.765225+00:00",
+        "etapa": "silver",
+        "status": "sucesso",
+        "possui_erro": false
+      },
+      {
+        "data_execucao": "2026-11-16T14:37:51.291246+00:00",
+        "etapa": "bronze",
+        "status": "sucesso",
+        "possui_erro": false
+      },
       {
         "data_execucao": "2026-11-13T15:14:53.515712+00:00",
         "etapa": "pipeline",
@@ -39,96 +129,6 @@
         "etapa": "bronze",
         "status": "sucesso",
         "possui_erro": false
-      },
-      {
-        "data_execucao": "2026-11-13T15:08:49.266128+00:00",
-        "etapa": "bronze",
-        "status": "falha",
-        "possui_erro": true
-      },
-      {
-        "data_execucao": "2026-11-11T22:34:12.287691+00:00",
-        "etapa": "pipeline",
-        "status": "sucesso",
-        "possui_erro": false
-      },
-      {
-        "data_execucao": "2026-11-11T22:34:10.397505+00:00",
-        "etapa": "data_quality",
-        "status": "sucesso",
-        "possui_erro": false
-      },
-      {
-        "data_execucao": "2026-11-11T22:33:30.654910+00:00",
-        "etapa": "gold",
-        "status": "sucesso",
-        "possui_erro": false
-      },
-      {
-        "data_execucao": "2026-11-11T22:32:54.551799+00:00",
-        "etapa": "silver",
-        "status": "sucesso",
-        "possui_erro": false
-      },
-      {
-        "data_execucao": "2026-11-11T22:32:19.405547+00:00",
-        "etapa": "bronze",
-        "status": "sucesso",
-        "possui_erro": false
-      },
-      {
-        "data_execucao": "2026-11-11T22:22:59.367748+00:00",
-        "etapa": "pipeline",
-        "status": "sucesso",
-        "possui_erro": false
-      },
-      {
-        "data_execucao": "2026-11-11T22:22:57.579738+00:00",
-        "etapa": "data_quality",
-        "status": "sucesso",
-        "possui_erro": false
-      },
-      {
-        "data_execucao": "2026-11-11T22:22:17.128402+00:00",
-        "etapa": "gold",
-        "status": "sucesso",
-        "possui_erro": false
-      },
-      {
-        "data_execucao": "2026-11-11T22:21:40.096164+00:00",
-        "etapa": "silver",
-        "status": "sucesso",
-        "possui_erro": false
-      },
-      {
-        "data_execucao": "2026-11-11T22:21:09.123776+00:00",
-        "etapa": "bronze",
-        "status": "sucesso",
-        "possui_erro": false
-      },
-      {
-        "data_execucao": "2026-11-11T17:01:29.088963+00:00",
-        "etapa": "pipeline",
-        "status": "sucesso",
-        "possui_erro": false
-      },
-      {
-        "data_execucao": "2026-11-11T17:01:27.189299+00:00",
-        "etapa": "data_quality",
-        "status": "sucesso",
-        "possui_erro": false
-      },
-      {
-        "data_execucao": "2026-11-11T17:00:46.252514+00:00",
-        "etapa": "gold",
-        "status": "sucesso",
-        "possui_erro": false
-      },
-      {
-        "data_execucao": "2026-11-11T17:00:03.195584+00:00",
-        "etapa": "silver",
-        "status": "sucesso",
-        "possui_erro": false
       }
     ],
     "colunas_detectadas": {
@@ -141,213 +141,213 @@
   "data_quality": {
     "verificacoes_recentes": [
       {
-        "data_execucao": "2026-11-13T15:14:48.035014+00:00",
+        "data_execucao": "2026-12-07T16:18:55.901064+00:00",
+        "regra": "gold_gols_por_periodo_vazia",
+        "status": "sucesso",
+        "execution_id": "6cac5b78-c646-44e6-8729-84164773b534",
+        "violacoes": 0
+      },
+      {
+        "data_execucao": "2026-12-07T16:18:52.424908+00:00",
+        "regra": "gold_gols_por_clube_vazia",
+        "status": "sucesso",
+        "execution_id": "6cac5b78-c646-44e6-8729-84164773b534",
+        "violacoes": 0
+      },
+      {
+        "data_execucao": "2026-12-07T16:18:49.518541+00:00",
+        "regra": "gold_artilharia_vazia",
+        "status": "sucesso",
+        "execution_id": "6cac5b78-c646-44e6-8729-84164773b534",
+        "violacoes": 0
+      },
+      {
+        "data_execucao": "2026-12-07T16:18:46.440099+00:00",
+        "regra": "silver_gols_campos_invalidos",
+        "status": "sucesso",
+        "execution_id": "6cac5b78-c646-44e6-8729-84164773b534",
+        "violacoes": 0
+      },
+      {
+        "data_execucao": "2026-12-07T16:18:43.130960+00:00",
+        "regra": "silver_gols_chaves_duplicadas",
+        "status": "sucesso",
+        "execution_id": "6cac5b78-c646-44e6-8729-84164773b534",
+        "violacoes": 0
+      },
+      {
+        "data_execucao": "2026-12-07T16:18:40.047013+00:00",
         "regra": "gold_forma_recente_vazia",
         "status": "sucesso",
-        "execution_id": "faf6dea4-2b44-4090-9219-e5de533adaa3",
+        "execution_id": "6cac5b78-c646-44e6-8729-84164773b534",
         "violacoes": 0
       },
       {
-        "data_execucao": "2026-11-13T15:14:44.656361+00:00",
+        "data_execucao": "2026-12-07T16:18:36.726044+00:00",
         "regra": "gold_rodada_vazia",
         "status": "sucesso",
-        "execution_id": "faf6dea4-2b44-4090-9219-e5de533adaa3",
+        "execution_id": "6cac5b78-c646-44e6-8729-84164773b534",
         "violacoes": 0
       },
       {
-        "data_execucao": "2026-11-13T15:14:40.275956+00:00",
+        "data_execucao": "2026-12-07T16:18:33.350116+00:00",
         "regra": "gold_desempenho_vazio",
         "status": "sucesso",
-        "execution_id": "faf6dea4-2b44-4090-9219-e5de533adaa3",
+        "execution_id": "6cac5b78-c646-44e6-8729-84164773b534",
         "violacoes": 0
       },
       {
-        "data_execucao": "2026-11-13T15:14:36.911488+00:00",
+        "data_execucao": "2026-12-07T16:18:29.929773+00:00",
         "regra": "gold_classificacao_vazia",
         "status": "sucesso",
-        "execution_id": "faf6dea4-2b44-4090-9219-e5de533adaa3",
+        "execution_id": "6cac5b78-c646-44e6-8729-84164773b534",
         "violacoes": 0
       },
       {
-        "data_execucao": "2026-11-13T15:14:33.579817+00:00",
+        "data_execucao": "2026-12-07T16:18:26.276945+00:00",
         "regra": "silver_placares_inconsistentes",
         "status": "sucesso",
-        "execution_id": "faf6dea4-2b44-4090-9219-e5de533adaa3",
+        "execution_id": "6cac5b78-c646-44e6-8729-84164773b534",
         "violacoes": 0
       },
       {
-        "data_execucao": "2026-11-13T15:14:30.438595+00:00",
+        "data_execucao": "2026-12-07T16:18:23.006935+00:00",
         "regra": "silver_status_invalidos",
         "status": "sucesso",
-        "execution_id": "faf6dea4-2b44-4090-9219-e5de533adaa3",
+        "execution_id": "6cac5b78-c646-44e6-8729-84164773b534",
         "violacoes": 0
       },
       {
-        "data_execucao": "2026-11-13T15:14:26.867286+00:00",
+        "data_execucao": "2026-12-07T16:18:19.978810+00:00",
         "regra": "silver_campos_obrigatorios",
         "status": "sucesso",
-        "execution_id": "faf6dea4-2b44-4090-9219-e5de533adaa3",
+        "execution_id": "6cac5b78-c646-44e6-8729-84164773b534",
         "violacoes": 0
       },
       {
-        "data_execucao": "2026-11-13T15:14:23.488531+00:00",
+        "data_execucao": "2026-12-07T16:18:16.850944+00:00",
         "regra": "silver_chaves_duplicadas",
         "status": "sucesso",
-        "execution_id": "faf6dea4-2b44-4090-9219-e5de533adaa3",
+        "execution_id": "6cac5b78-c646-44e6-8729-84164773b534",
         "violacoes": 0
       },
       {
-        "data_execucao": "2026-11-11T22:34:06.495892+00:00",
+        "data_execucao": "2026-11-19T17:15:19.444930+00:00",
+        "regra": "gold_gols_por_periodo_vazia",
+        "status": "sucesso",
+        "execution_id": "4286adc7-23a9-422b-abcd-4f0afd824a21",
+        "violacoes": 0
+      },
+      {
+        "data_execucao": "2026-11-19T17:15:16.027947+00:00",
+        "regra": "gold_gols_por_clube_vazia",
+        "status": "sucesso",
+        "execution_id": "4286adc7-23a9-422b-abcd-4f0afd824a21",
+        "violacoes": 0
+      },
+      {
+        "data_execucao": "2026-11-19T17:15:12.835670+00:00",
+        "regra": "gold_artilharia_vazia",
+        "status": "sucesso",
+        "execution_id": "4286adc7-23a9-422b-abcd-4f0afd824a21",
+        "violacoes": 0
+      },
+      {
+        "data_execucao": "2026-11-19T17:15:09.166247+00:00",
+        "regra": "silver_gols_campos_invalidos",
+        "status": "sucesso",
+        "execution_id": "4286adc7-23a9-422b-abcd-4f0afd824a21",
+        "violacoes": 0
+      },
+      {
+        "data_execucao": "2026-11-19T17:15:05.864243+00:00",
+        "regra": "silver_gols_chaves_duplicadas",
+        "status": "sucesso",
+        "execution_id": "4286adc7-23a9-422b-abcd-4f0afd824a21",
+        "violacoes": 0
+      },
+      {
+        "data_execucao": "2026-11-19T17:15:02.419470+00:00",
         "regra": "gold_forma_recente_vazia",
         "status": "sucesso",
-        "execution_id": "721710fe-5d93-484c-b1ca-3692735e3fc5",
+        "execution_id": "4286adc7-23a9-422b-abcd-4f0afd824a21",
         "violacoes": 0
       },
       {
-        "data_execucao": "2026-11-11T22:34:03.319980+00:00",
+        "data_execucao": "2026-11-19T17:14:58.726662+00:00",
         "regra": "gold_rodada_vazia",
         "status": "sucesso",
-        "execution_id": "721710fe-5d93-484c-b1ca-3692735e3fc5",
+        "execution_id": "4286adc7-23a9-422b-abcd-4f0afd824a21",
         "violacoes": 0
       },
       {
-        "data_execucao": "2026-11-11T22:33:59.927348+00:00",
+        "data_execucao": "2026-11-19T17:14:55.382687+00:00",
         "regra": "gold_desempenho_vazio",
         "status": "sucesso",
-        "execution_id": "721710fe-5d93-484c-b1ca-3692735e3fc5",
+        "execution_id": "4286adc7-23a9-422b-abcd-4f0afd824a21",
         "violacoes": 0
       },
       {
-        "data_execucao": "2026-11-11T22:33:57.025772+00:00",
+        "data_execucao": "2026-11-19T17:14:52.309617+00:00",
         "regra": "gold_classificacao_vazia",
         "status": "sucesso",
-        "execution_id": "721710fe-5d93-484c-b1ca-3692735e3fc5",
+        "execution_id": "4286adc7-23a9-422b-abcd-4f0afd824a21",
         "violacoes": 0
       },
       {
-        "data_execucao": "2026-11-11T22:33:52.188242+00:00",
+        "data_execucao": "2026-11-19T17:14:48.626204+00:00",
         "regra": "silver_placares_inconsistentes",
         "status": "sucesso",
-        "execution_id": "721710fe-5d93-484c-b1ca-3692735e3fc5",
+        "execution_id": "4286adc7-23a9-422b-abcd-4f0afd824a21",
         "violacoes": 0
       },
       {
-        "data_execucao": "2026-11-11T22:33:49.212968+00:00",
+        "data_execucao": "2026-11-19T17:14:45.462832+00:00",
         "regra": "silver_status_invalidos",
         "status": "sucesso",
-        "execution_id": "721710fe-5d93-484c-b1ca-3692735e3fc5",
+        "execution_id": "4286adc7-23a9-422b-abcd-4f0afd824a21",
         "violacoes": 0
       },
       {
-        "data_execucao": "2026-11-11T22:33:45.913842+00:00",
+        "data_execucao": "2026-11-19T17:14:41.665729+00:00",
         "regra": "silver_campos_obrigatorios",
         "status": "sucesso",
-        "execution_id": "721710fe-5d93-484c-b1ca-3692735e3fc5",
+        "execution_id": "4286adc7-23a9-422b-abcd-4f0afd824a21",
         "violacoes": 0
       },
       {
-        "data_execucao": "2026-11-11T22:33:42.571491+00:00",
+        "data_execucao": "2026-11-19T17:14:38.311635+00:00",
         "regra": "silver_chaves_duplicadas",
         "status": "sucesso",
-        "execution_id": "721710fe-5d93-484c-b1ca-3692735e3fc5",
+        "execution_id": "4286adc7-23a9-422b-abcd-4f0afd824a21",
         "violacoes": 0
       },
       {
-        "data_execucao": "2026-11-11T22:22:54.193742+00:00",
-        "regra": "gold_forma_recente_vazia",
+        "data_execucao": "2026-11-16T14:40:55.481690+00:00",
+        "regra": "gold_gols_por_periodo_vazia",
         "status": "sucesso",
-        "execution_id": "a6cb50ea-fc16-4a1d-bbc5-dca373652961",
+        "execution_id": "657af9d2-f372-49f9-8c30-8cad70bd5a9d",
         "violacoes": 0
       },
       {
-        "data_execucao": "2026-11-11T22:22:50.813112+00:00",
-        "regra": "gold_rodada_vazia",
+        "data_execucao": "2026-11-16T14:40:51.876968+00:00",
+        "regra": "gold_gols_por_clube_vazia",
         "status": "sucesso",
-        "execution_id": "a6cb50ea-fc16-4a1d-bbc5-dca373652961",
+        "execution_id": "657af9d2-f372-49f9-8c30-8cad70bd5a9d",
         "violacoes": 0
       },
       {
-        "data_execucao": "2026-11-11T22:22:47.429239+00:00",
-        "regra": "gold_desempenho_vazio",
+        "data_execucao": "2026-11-16T14:40:48.442552+00:00",
+        "regra": "gold_artilharia_vazia",
         "status": "sucesso",
-        "execution_id": "a6cb50ea-fc16-4a1d-bbc5-dca373652961",
+        "execution_id": "657af9d2-f372-49f9-8c30-8cad70bd5a9d",
         "violacoes": 0
       },
       {
-        "data_execucao": "2026-11-11T22:22:44.112978+00:00",
-        "regra": "gold_classificacao_vazia",
+        "data_execucao": "2026-11-16T14:40:44.995699+00:00",
+        "regra": "silver_gols_campos_invalidos",
         "status": "sucesso",
-        "execution_id": "a6cb50ea-fc16-4a1d-bbc5-dca373652961",
-        "violacoes": 0
-      },
-      {
-        "data_execucao": "2026-11-11T22:22:41.079949+00:00",
-        "regra": "silver_placares_inconsistentes",
-        "status": "sucesso",
-        "execution_id": "a6cb50ea-fc16-4a1d-bbc5-dca373652961",
-        "violacoes": 0
-      },
-      {
-        "data_execucao": "2026-11-11T22:22:36.625054+00:00",
-        "regra": "silver_status_invalidos",
-        "status": "sucesso",
-        "execution_id": "a6cb50ea-fc16-4a1d-bbc5-dca373652961",
-        "violacoes": 0
-      },
-      {
-        "data_execucao": "2026-11-11T22:22:32.998771+00:00",
-        "regra": "silver_campos_obrigatorios",
-        "status": "sucesso",
-        "execution_id": "a6cb50ea-fc16-4a1d-bbc5-dca373652961",
-        "violacoes": 0
-      },
-      {
-        "data_execucao": "2026-11-11T22:22:29.316475+00:00",
-        "regra": "silver_chaves_duplicadas",
-        "status": "sucesso",
-        "execution_id": "a6cb50ea-fc16-4a1d-bbc5-dca373652961",
-        "violacoes": 0
-      },
-      {
-        "data_execucao": "2026-11-11T17:01:23.730881+00:00",
-        "regra": "gold_forma_recente_vazia",
-        "status": "sucesso",
-        "execution_id": "fdc97054-33f2-4e7e-9131-6357ce3cc8dd",
-        "violacoes": 0
-      },
-      {
-        "data_execucao": "2026-11-11T17:01:20.394115+00:00",
-        "regra": "gold_rodada_vazia",
-        "status": "sucesso",
-        "execution_id": "fdc97054-33f2-4e7e-9131-6357ce3cc8dd",
-        "violacoes": 0
-      },
-      {
-        "data_execucao": "2026-11-11T17:01:16.414216+00:00",
-        "regra": "gold_desempenho_vazio",
-        "status": "sucesso",
-        "execution_id": "fdc97054-33f2-4e7e-9131-6357ce3cc8dd",
-        "violacoes": 0
-      },
-      {
-        "data_execucao": "2026-11-11T17:01:13.062526+00:00",
-        "regra": "gold_classificacao_vazia",
-        "status": "sucesso",
-        "execution_id": "fdc97054-33f2-4e7e-9131-6357ce3cc8dd",
-        "violacoes": 0
-      },
-      {
-        "data_execucao": "2026-11-11T17:01:09.598866+00:00",
-        "regra": "silver_placares_inconsistentes",
-        "status": "sucesso",
-        "execution_id": "fdc97054-33f2-4e7e-9131-6357ce3cc8dd",
-        "violacoes": 0
-      },
-      {
-        "data_execucao": "2026-11-11T17:01:05.148428+00:00",
-        "regra": "silver_status_invalidos",
-        "status": "sucesso",
-        "execution_id": "fdc97054-33f2-4e7e-9131-6357ce3cc8dd",
+        "execution_id": "657af9d2-f372-49f9-8c30-8cad70bd5a9d",
         "violacoes": 0
       }
     ],
@@ -358,9 +358,9 @@
       "lote": "execution_id"
     },
     "resumo_lote": {
-      "execution_id": "faf6dea4-2b44-4090-9219-e5de533adaa3",
-      "total": 8,
-      "aprovadas": 8,
+      "execution_id": "6cac5b78-c646-44e6-8729-84164773b534",
+      "total": 13,
+      "aprovadas": 13,
       "reprovadas": 0,
       "indisponiveis": 0
     },
