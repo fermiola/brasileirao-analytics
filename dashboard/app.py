@@ -29,7 +29,7 @@ h1,h2,h3 {color:#f8fafc;}
 def get_client():
     return bigquery.Client(project=PROJECT, location=LOCATION)
 
-ALLOWED_TABLES = {'tb_classificacao', 'tb_desempenho_clube', 'tb_estatisticas_rodada', 'tb_forma_recente'}
+ALLOWED_TABLES = {'tb_classificacao', 'tb_desempenho_clube', 'tb_estatisticas_rodada', 'tb_forma_recente', 'tb_artilharia', 'tb_gols_por_clube', 'tb_gols_por_periodo'}
 
 @st.cache_data(ttl=TTL, show_spinner='Carregando dados analíticos...')
 def load_table(table):
@@ -73,6 +73,14 @@ if classificacao.empty:
     st.warning('A tabela Gold de classificação está vazia.')
     st.stop()
 
+@st.cache_data(ttl=TTL)
+def load_monitoramento():
+    path = BASE / 'data' / 'monitoramento.json'
+    if not path.exists():
+        return None
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
 seasons = sorted(classificacao['temporada'].dropna().unique().tolist(), reverse=True)
 with st.sidebar:
     st.header('Filtros')
@@ -83,15 +91,7 @@ with st.sidebar:
         st.rerun()
     st.caption('Dados em cache por {} minutos. Fonte: {}.'.format(TTL // 60, 'snapshot CSV' if MODE == 'csv' else 'BigQuery'))
 
-page = st.sidebar.radio('Página', ['Monitoramento', 'Classificação', 'Mandante x Visitante', 'Evolução por rodada', 'Forma recente'], index=0)
-
-@st.cache_data(ttl=TTL)
-def load_monitoramento():
-    path = BASE / 'data' / 'monitoramento.json'
-    if not path.exists():
-        return None
-    return json.loads(path.read_text(encoding='utf-8'))
-
+page = st.sidebar.radio('Página', ['Monitoramento', 'Classificação', 'Mandante x Visitante', 'Evolução por rodada', 'Forma recente', 'Gols e Artilharia'], index=0)
 
 def status_label(value):
     return {'sucesso': 'Sucesso', 'falha': 'Falha', 'em_execucao': 'Em execução',
@@ -223,6 +223,143 @@ elif page == 'Forma recente':
         cols = ['clube','sequencia_resultados','jogos','vitorias','empates','derrotas','pontos','aproveitamento']
         show_table(data.sort_values('pontos', ascending=False), cols,
                    {'clube':'Clube','sequencia_resultados':'Sequência','jogos':'J','vitorias':'V','empates':'E','derrotas':'D','pontos':'Pts','aproveitamento':'Apr. %'})
+
+elif page == 'Gols e Artilharia':
+    st.subheader('GOLS E ARTILHARIA')
+    st.caption('Indicadores da camada Gold; não representam estatísticas oficiais verificadas externamente.')
+    try:
+        art = filter_season(load_table('tb_artilharia'), season)
+        clubes_gols = filter_season(load_table('tb_gols_por_clube'), season)
+        periodos = filter_season(load_table('tb_gols_por_periodo'), season)
+    except (FileNotFoundError, ValueError) as exc:
+        st.warning('Snapshots de gols indisponíveis. Execute localmente python exportar_gold.py e atualize os CSVs.')
+        st.caption(str(exc))
+    else:
+        required_art = {'jogador', 'clube', 'gols'}
+        required_clube = {'clube', 'gols', 'gols_normais', 'gols_contra_favor'}
+        required_periodo = {'tempo', 'faixa_minuto', 'gols', 'gols_normais', 'gols_contra_favor'}
+        missing = {
+            'tb_artilharia': required_art - set(art.columns),
+            'tb_gols_por_clube': required_clube - set(clubes_gols.columns),
+            'tb_gols_por_periodo': required_periodo - set(periodos.columns),
+        }
+        missing = {name: cols for name, cols in missing.items() if cols}
+        if missing:
+            for name, cols in missing.items():
+                st.error('{}: faltam as colunas {}.'.format(name, ', '.join(sorted(cols))))
+            st.info('Atualize os três jobs Gold e execute exportar_gold.py para gerar os CSVs com as novas colunas.')
+        else:
+            art = art.copy()
+            clubes_gols = clubes_gols.copy()
+            periodos = periodos.copy()
+            for df in (art, clubes_gols, periodos):
+                for col in ('gols', 'gols_normais', 'gols_contra_favor'):
+                    if col in df.columns:
+                        df[col] = pd.to_numeric(df[col], errors='coerce').fillna(0)
+            # Defesa adicional para snapshots antigos: nunca atribuir gols contra à artilharia.
+            art = art[~art['jogador'].fillna('').astype(str).str.contains(r'\(\s*contra\s*\)', case=False, regex=True)].copy()
+            art = art.dropna(subset=['jogador', 'clube'])
+            art = art.groupby(['jogador', 'clube'], as_index=False)['gols'].sum()
+            clubes = sorted(set(art['clube'].astype(str)) | set(clubes_gols['clube'].dropna().astype(str)))
+            escolhido = st.selectbox('Clube', ['Todos os clubes'] + clubes)
+            todos = escolhido == 'Todos os clubes'
+            ranking = art if todos else art[art['clube'].astype(str) == escolhido]
+            ranking = ranking.sort_values(['gols', 'jogador', 'clube'], ascending=[False, True, True]).copy()
+            gc = clubes_gols if todos else clubes_gols[clubes_gols['clube'].astype(str) == escolhido]
+            gc = gc.dropna(subset=['clube']).copy()
+            totais = gc.groupby('clube', as_index=False)[['gols_normais', 'gols_contra_favor', 'gols']].sum()
+            totais = totais.sort_values(['gols', 'clube'], ascending=[False, True])
+            a, b, c, d = st.columns(4)
+            a.metric('Gols a favor', int(gc['gols'].sum()))
+            b.metric('Gols normais', int(gc['gols_normais'].sum()))
+            c.metric('Gols contra a favor', int(gc['gols_contra_favor'].sum()))
+            d.metric('Jogadores com gols', int((ranking['gols'] > 0).sum()))
+            if not gc.empty and abs(gc['gols'].sum() - gc['gols_normais'].sum() - gc['gols_contra_favor'].sum()) > 0.001:
+                st.warning('Os totais da Gold não conciliam: gols ≠ gols normais + gols contra a favor.')
+
+            st.markdown('#### Ranking de artilheiros')
+            st.caption('Somente gols normais. Gols contra não são creditados aos jogadores.')
+            if ranking.empty:
+                st.info('Não há artilheiros para o filtro selecionado.')
+            else:
+                show_table(ranking, ['jogador', 'clube', 'gols'], {'jogador': 'Jogador', 'clube': 'Clube', 'gols': 'Gols'})
+                top = ranking.head(15).copy()
+                # Um clube: nomes simples e sem legenda. Todos: identificar o clube.
+                top['rotulo'] = (top['jogador'].astype(str) + ' (' + top['clube'].astype(str) + ')') if todos else top['jogador'].astype(str)
+                # Plotly exibe a primeira categoria na parte inferior por padrão.
+                # Inverter o eixo coloca o maior artilheiro no topo.
+                fig = px.bar(top, x='gols', y='rotulo', color='clube', orientation='h',
+                             category_orders={'rotulo': top['rotulo'].tolist()},
+                             labels={'gols': 'Gols', 'rotulo': 'Jogador', 'clube': 'Clube'}, text='gols')
+                fig.update_yaxes(categoryorder='array', categoryarray=top['rotulo'].tolist(), autorange='reversed')
+                fig.update_traces(textposition='outside', cliponaxis=False)
+                fig.update_layout(paper_bgcolor='#101827', plot_bgcolor='#101827', font_color='#f8fafc',
+                                  height=max(440, len(top) * 34), legend_title_text='Clube',
+                                  showlegend=todos,
+                                  margin=dict(l=15, r=35, t=20, b=20))
+                st.plotly_chart(fig, use_container_width=True)
+
+            st.markdown('#### Gols por clube')
+            st.caption('Gols a favor = gols normais + gols contra marcados pelos adversários.')
+            if totais.empty:
+                st.info('Sem gols por clube para o filtro selecionado.')
+            else:
+                show_table(totais, ['clube', 'gols_normais', 'gols_contra_favor', 'gols'],
+                           {'clube': 'Clube', 'gols_normais': 'Gols normais',
+                            'gols_contra_favor': 'Gols contra a favor', 'gols': 'Total de gols'})
+                if 'mando' in gc.columns:
+                    with st.expander('Detalhamento por mando'):
+                        detalhe = gc.groupby(['clube', 'mando'], as_index=False, dropna=False)[['gols_normais', 'gols_contra_favor', 'gols']].sum()
+                        show_table(detalhe.sort_values(['clube', 'mando']),
+                                   ['clube', 'mando', 'gols_normais', 'gols_contra_favor', 'gols'],
+                                   {'clube': 'Clube', 'mando': 'Mando', 'gols_normais': 'Gols normais',
+                                    'gols_contra_favor': 'Gols contra a favor', 'gols': 'Total de gols'})
+                barras = totais.melt(id_vars=['clube'], value_vars=['gols_normais', 'gols_contra_favor'],
+                                     var_name='tipo', value_name='quantidade')
+                barras['tipo'] = barras['tipo'].map({'gols_normais': 'Gols normais', 'gols_contra_favor': 'Gols contra a favor'})
+                fig = px.bar(barras, x='clube', y='quantidade', color='tipo', barmode='stack',
+                             category_orders={'clube': totais['clube'].tolist()},
+                             color_discrete_map={'Gols normais': '#7dd3fc', 'Gols contra a favor': '#fbbf24'},
+                             labels={'clube': 'Clube', 'quantidade': 'Gols', 'tipo': 'Tipo'})
+                fig.update_layout(paper_bgcolor='#101827', plot_bgcolor='#101827', font_color='#f8fafc',
+                                  xaxis_tickangle=-45, height=480, margin=dict(t=35, b=90))
+                st.plotly_chart(fig, use_container_width=True)
+
+            st.markdown('#### Gols por período')
+            if not todos:
+                st.info('Os períodos são agregados para toda a temporada: a tabela Gold não possui dimensão clube.')
+            if periodos.empty:
+                st.info('Sem gols por período para esta temporada.')
+            else:
+                gp = periodos.groupby(['tempo', 'faixa_minuto'], as_index=False, dropna=False)[['gols_normais', 'gols_contra_favor', 'gols']].sum()
+                import re
+                def ordem_tempo(valor):
+                    valor = str(valor).strip().lower()
+                    if valor.startswith('1') or valor.startswith('primeiro'):
+                        return 1
+                    if valor.startswith('2') or valor.startswith('segundo'):
+                        return 2
+                    return 99
+                def ordem_faixa(valor):
+                    numeros = re.findall(r'\d+', str(valor))
+                    return int(numeros[0]) if numeros else 999
+                gp['_tempo'] = gp['tempo'].map(ordem_tempo)
+                gp['_faixa'] = gp['faixa_minuto'].map(ordem_faixa)
+                gp = gp.sort_values(['_tempo', '_faixa', 'faixa_minuto'])
+                gp['rotulo'] = gp['tempo'].fillna('Não informado').astype(str) + ' / ' + gp['faixa_minuto'].fillna('Não informado').astype(str)
+                show_table(gp, ['tempo', 'faixa_minuto', 'gols_normais', 'gols_contra_favor', 'gols'],
+                           {'tempo': 'Tempo', 'faixa_minuto': 'Faixa de minutos',
+                            'gols_normais': 'Gols normais', 'gols_contra_favor': 'Gols contra a favor', 'gols': 'Total de gols'})
+                barras = gp.melt(id_vars=['rotulo'], value_vars=['gols_normais', 'gols_contra_favor'],
+                                 var_name='tipo', value_name='quantidade')
+                barras['tipo'] = barras['tipo'].map({'gols_normais': 'Gols normais', 'gols_contra_favor': 'Gols contra a favor'})
+                fig = px.bar(barras, x='rotulo', y='quantidade', color='tipo', barmode='stack',
+                             category_orders={'rotulo': gp['rotulo'].tolist()},
+                             color_discrete_map={'Gols normais': '#7dd3fc', 'Gols contra a favor': '#fbbf24'},
+                             labels={'rotulo': 'Período', 'quantidade': 'Gols', 'tipo': 'Tipo'})
+                fig.update_layout(paper_bgcolor='#101827', plot_bgcolor='#101827', font_color='#f8fafc',
+                                  height=450, xaxis_tickangle=-30, margin=dict(t=35, b=75))
+                st.plotly_chart(fig, use_container_width=True)
 
 st.divider()
 st.caption('Brasileirão Data Platform | Python • GCP • BigQuery • Streamlit')

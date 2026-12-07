@@ -77,7 +77,28 @@ def extract_execution(rows, columns, time_col):
             'ordenacao_confiavel': bool(time_col)}
 
 
-def extract_quality(rows, columns, time_col):
+def get_latest_quality_batch(client, columns, time_col):
+    batch_col = pick(columns, 'execution_id', 'execucao_id', 'id_execucao')
+    if not batch_col or not time_col:
+        return []
+    ref = '{}.{}.tb_data_quality'.format(PROJECT, CONTROL)
+    sql = """WITH latest AS (
+        SELECT `{batch}` AS batch_id
+        FROM `{ref}`
+        WHERE `{batch}` IS NOT NULL AND `{time}` IS NOT NULL
+        GROUP BY 1
+        ORDER BY MAX(`{time}`) DESC, batch_id DESC
+        LIMIT 1
+    )
+    SELECT t.* FROM `{ref}` AS t
+    JOIN latest AS l ON t.`{batch}` = l.batch_id
+    ORDER BY t.`{time}` DESC""".format(batch=batch_col, time=time_col, ref=ref)
+    cfg = bigquery.QueryJobConfig(maximum_bytes_billed=MAX_BYTES, use_query_cache=True)
+    rows = client.query(sql, job_config=cfg, location=LOCATION).result()
+    return [{key: safe(val) for key, val in dict(row.items()).items()} for row in rows]
+
+
+def extract_quality(rows, columns, time_col, batch_rows):
     status_col = pick(columns, 'status', 'status_check', 'resultado', 'situacao', 'aprovado', 'sucesso')
     name_col = pick(columns, 'rule_name', 'regra', 'nome_regra', 'check_name', 'nome_check', 'validacao', 'teste')
     batch_col = pick(columns, 'execution_id', 'execucao_id', 'id_execucao')
@@ -89,11 +110,12 @@ def extract_quality(rows, columns, time_col):
                'violacoes': row.get(violations_col) if violations_col else None} for row in rows]
     # Ordenar por data (get_records já ordena, mas proteger caso de nulos).
     checks.sort(key=lambda x: str(x['data_execucao'] or ''), reverse=True)
-    latest_batch = next((c['execution_id'] for c in checks if c['execution_id'] is not None), None)
-    batch = [c for c in checks if c['execution_id'] == latest_batch] if latest_batch is not None else []
-    # A consulta tem limite de 100 linhas; não afirmar completude se pode haver truncamento.
+    batch = [{'execution_id': row.get(batch_col),
+              'status': normalize_status(row.get(status_col)) if status_col else 'indisponivel'}
+             for row in batch_rows] if batch_col else []
+    latest_batch = batch[0]['execution_id'] if batch else None
     summary = None
-    if batch and len(rows) < 100:
+    if batch:
         summary = {'execution_id': latest_batch, 'total': len(batch),
                    'aprovadas': sum(c['status'] == 'sucesso' for c in batch),
                    'reprovadas': sum(c['status'] == 'falha' for c in batch),
@@ -112,7 +134,11 @@ def main():
                                   ('tb_data_quality', 'data_quality', extract_quality)]:
         try:
             rows, columns, time_col = get_records(client, table)
-            payload[key] = extractor(rows, columns, time_col)
+            if key == 'data_quality':
+                batch_rows = get_latest_quality_batch(client, columns, time_col)
+                payload[key] = extractor(rows, columns, time_col, batch_rows)
+            else:
+                payload[key] = extractor(rows, columns, time_col)
             if not time_col:
                 payload['avisos'].append('{}: coluna temporal não identificada; ordem dos registros não garantida.'.format(table))
             if not rows:
